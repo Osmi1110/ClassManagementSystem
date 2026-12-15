@@ -13,6 +13,9 @@ private int teacher_id;
 private String teacher_name;
 private String phone_on;
 
+public teacher() {
+}
+
 public teacher(int teacher_id, String teacher_name, String phone_on) {
     this.teacher_id = teacher_id;
     this.teacher_name = teacher_name;

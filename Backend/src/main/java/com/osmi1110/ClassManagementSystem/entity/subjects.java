@@ -12,7 +12,12 @@ public class subjects {
 
     private int subject_id;
     private String subject_name;
+
     
+    
+    public subjects() {
+    }
+
     public subjects(int subject_id, String subject_name) {
         this.subject_id = subject_id;
         this.subject_name = subject_name;
