@@ -7,7 +7,7 @@ import jakarta.persistence.GenerationType;
 import java.time.LocalTime;
 
 @Entity
-public class class{
+public class classes{
    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -16,10 +16,10 @@ public class class{
     private LocalTime start_time;
     private LocalTime end_time;
 
-    public class() {
+    public classes() {
     }
 
-    public class(int class_id, String day_of_week, LocalTime start_time, LocalTime end_time){
+    public classes(int class_id, String day_of_week, LocalTime start_time, LocalTime end_time){
         this.class_id = class_id;
         this.day_of_week = day_of_week;
         this.start_time = start_time;

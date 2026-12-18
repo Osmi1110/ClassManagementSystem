@@ -1,5 +1,6 @@
 package com.osmi1110.ClassManagementSystem.entity;
 
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -9,6 +10,7 @@ import jakarta.persistence.GenerationType;;
 public class teacher {
 @Id
 @GeneratedValue(strategy = GenerationType.IDENTITY)
+
 private int teacher_id;
 private String teacher_name;
 private String phone_on;
@@ -46,6 +48,4 @@ public void setPhone_on(String phone_on) {
     this.phone_on = phone_on;
 }
 
-
-    
 }
