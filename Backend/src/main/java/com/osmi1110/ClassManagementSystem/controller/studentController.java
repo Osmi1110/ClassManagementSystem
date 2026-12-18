@@ -45,6 +45,7 @@ public class studentController {
 
         return studentRepository.save(existingStudent);
     }
+    
     @DeleteMapping("/student/{id}")
     public String deleteStudent(@PathVariable int id) {
 
