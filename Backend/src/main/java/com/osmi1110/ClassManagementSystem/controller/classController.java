@@ -1,7 +1,10 @@
 package com.osmi1110.ClassManagementSystem.controller;
 
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import com.osmi1110.ClassManagementSystem.repository.classesRepository;
@@ -25,5 +28,22 @@ public class classController {
     @GetMapping("/classes")
     public List<classes> showClasses(){
         return classesRepository.findAll();
+    }
+
+    @PutMapping("/classes/{id}")
+    public classes updateClasses(@PathVariable int id,@RequestBody classes classes){
+
+        classes existiClasses = classesRepository.findById(id)
+        .orElseThrow(() -> new RuntimeException("Class not found"));
+
+        existiClasses.setClass_name(classes.getClass_name());
+
+        return classesRepository.save(existiClasses);
+    }
+
+    @DeleteMapping("/classes/{id}")
+    public String deleteClasses(@PathVariable int id){
+        classesRepository.deleteById(id);
+        return "Class deleted successfully";
     }
 }

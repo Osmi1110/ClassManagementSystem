@@ -41,5 +41,11 @@ public class subjectController {
         return subjectsRepository.save(existingSubject);
     }
 
-    
+    @DeleteMapping("/subject/{id}")
+    public String deleteSubject(@PathVariable int id){
+        subjectsRepository.deleteById(id);
+
+        return "Subject is deleted";
+
+    }
 }
