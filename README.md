@@ -114,8 +114,8 @@ This project was developed as a practical software development project to apply 
 
 ## Authors
 
-**Osmi Thennakoon** :- https://github.com/Osmi1110
-**Hiruni Nimeshika** :- https://github.com/hNimeshika
+-**Osmi Thennakoon** :- https://github.com/Osmi1110
+-**Hiruni Nimeshika** :- https://github.com/hNimeshika
 
 BSc in Information Technology Undergraduate
 
