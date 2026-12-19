@@ -1,1 +1,120 @@
 
+# Class Management System
+
+A web-based Class Management System developed to simplify and manage the daily activities of an educational institute.
+
+The system allows administrators to manage students, teachers, subjects, classes, payments, and attendance through a centralized platform.
+
+## Features
+
+### Student Management
+- Add new students.
+- View student details.
+- Update student information.
+- Delete student records.
+- Search students by Student ID.
+
+### Teacher Management
+- Add, view, update, and delete teacher records.
+
+### Subject Management
+- Add, view, update, and delete subjects.
+
+### Class Management
+- Create and manage classes.
+- Assign subjects, teachers, and grades.
+- Set class schedules and monthly fees.
+
+### Student Enrollment
+- Enroll students in multiple classes.
+- View student enrollment details.
+- Remove student enrollments.
+
+### Payment Management
+- Record student payments.
+- View payment history.
+- Calculate monthly payments and outstanding balances.
+
+### Attendance Management
+- Record student attendance.
+- View attendance records.
+- Restrict attendance marking according to class schedules.
+
+### Dashboard
+- Display total students and teachers.
+- View class schedules in a calendar.
+- Monitor monthly income.
+
+## Technologies Used
+
+**Backend**
+- Java
+- Spring Boot
+- Spring Data JPA
+- Maven
+
+**Frontend**
+- HTML
+- CSS
+- JavaScript
+
+**Database**
+- MySQL
+
+**Development Tools**
+- Visual Studio Code
+- MySQL Workbench
+- Git & GitHub
+
+## Project Structure
+
+```text
+ClassManagementSystem/
+│
+├── Backend/
+│   ├── src/main/java/
+│   │   └── com/osmi1110/ClassManagementSystem/
+│   │       ├── controller/
+│   │       ├── entity/
+│   │       └── repository/
+│   │
+│   ├── src/main/resources/
+│   └── pom.xml
+│
+├── Frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── javaScript.js
+│
+├── database/
+│   └── class_management_db.sql
+│
+└── README.md
+```
+
+## Database
+
+The application uses MySQL as its database.
+
+Database name: `class_management_db`
+
+Main tables:
+- admin
+- student
+- teacher
+- subjects
+- classes
+- student_classes
+- payments
+- attendance
+
+## Project Purpose
+
+This project was developed as a practical software development project to apply knowledge of Java, Spring Boot, REST APIs, database management, and frontend development.
+
+## Author
+
+**Osmi Thennakoon**
+
+BSc in Information Technology Undergraduate
+
