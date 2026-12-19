@@ -1,9 +1,17 @@
-
 # Class Management System
 
 A web-based Class Management System developed to simplify and manage the daily activities of an educational institute.
 
 The system allows administrators to manage students, teachers, subjects, classes, payments, and attendance through a centralized platform.
+
+## Project Links
+
+- **GitHub Repository:** [Class Management System](https://github.com/Osmi1110/ClassManagementSystem)
+- **Clone Repository:**
+  ```bash
+  git clone https://github.com/Osmi1110/ClassManagementSystem.git
+  ```
+- **Live Demo:** Coming Soon
 
 ## Features
 
@@ -96,9 +104,9 @@ ClassManagementSystem/
 
 The application uses MySQL as its database.
 
-Database name: `class_management_db`
+**Database Name:** `class_management_db`
 
-Main tables:
+**Main Tables:**
 - admin
 - student
 - teacher
@@ -114,8 +122,12 @@ This project was developed as a practical software development project to apply 
 
 ## Authors
 
--**Osmi Thennakoon** :- https://github.com/Osmi1110
--**Hiruni Nimeshika** :- https://github.com/hNimeshika
+**1. Osmi Thennakoon**
 
-BSc in Information Technology Undergraduate
+GitHub: [@Osmi1110](https://github.com/Osmi1110)
 
+**2. Hiruni Nimeshika**
+
+GitHub: [@hNimeshika](https://github.com/hNimeshika)
+
+**BSc in Information Technology Undergraduates**
