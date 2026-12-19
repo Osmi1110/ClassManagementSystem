@@ -31,14 +31,15 @@ public class classController {
     }
 
     @PutMapping("/classes/{id}")
-    public classes updateClasses(@PathVariable int id,@RequestBody classes classes){
+    public classes updateClasses(@PathVariable int id,
+                             @RequestBody classes classData) {
 
-        classes existiClasses = classesRepository.findById(id)
+        classes existingClass = classesRepository.findById(id)
         .orElseThrow(() -> new RuntimeException("Class not found"));
 
-        existiClasses.setClass_name(classes.getClass_name());
+        existingClass.setClass_name(classData.getClass_name());
 
-        return classesRepository.save(existiClasses);
+        return classesRepository.save(existingClass);
     }
 
     @DeleteMapping("/classes/{id}")

@@ -13,6 +13,7 @@ public class classes{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     
     private int class_id;
+    private String class_name;
     private String day_of_week;
     private LocalTime start_time;
     private LocalTime end_time;
@@ -20,8 +21,9 @@ public class classes{
     public classes() {
     }
 
-    public classes(int class_id, String day_of_week, LocalTime start_time, LocalTime end_time) {
+    public classes(int class_id, String class_name, String day_of_week, LocalTime start_time, LocalTime end_time) {
         this.class_id = class_id;
+        this.class_name = class_name;
         this.day_of_week = day_of_week;
         this.start_time = start_time;
         this.end_time = end_time;
@@ -33,6 +35,14 @@ public class classes{
 
     public void setClass_id(int class_id) {
         this.class_id = class_id;
+    }
+
+    public String getClass_name() {
+        return class_name;
+    }
+
+    public void setClass_name(String class_name) {
+        this.class_name = class_name;
     }
 
     public String getDay_of_week() {
