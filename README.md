@@ -112,9 +112,10 @@ Main tables:
 
 This project was developed as a practical software development project to apply knowledge of Java, Spring Boot, REST APIs, database management, and frontend development.
 
-## Author
+## Authors
 
-**Osmi Thennakoon**
+**Osmi Thennakoon** :- https://github.com/Osmi1110
+**Hiruni Nimeshika** :- https://github.com/hNimeshika
 
 BSc in Information Technology Undergraduate
 
