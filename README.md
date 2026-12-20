@@ -53,6 +53,19 @@ The system allows administrators to manage students, teachers, subjects, classes
 - View class schedules in a calendar.
 - Monitor monthly income.
 
+
+## Project Screenshots
+
+### Dashboard
+
+![Dashboard](dashboard.png)
+
+### Dashboard View
+
+![Dashboard View](dashboard1.png)
+
+
+
 ## Technologies Used
 
 **Backend**
