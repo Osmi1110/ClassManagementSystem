@@ -13,6 +13,7 @@ public class teacher {
 
 private int teacher_id;
 private String teacher_name;
+@jakarta.persistence.Column(name = "phone_no")
 private String phone_on;
 
 public teacher() {
