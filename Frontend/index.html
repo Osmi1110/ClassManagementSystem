@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Class Management System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* BLUE + PURPLE THEME */
+
+    :root {
+      --primary: #536dfe;
+      --primary-dark: #4055d6;
+      --purple: #7655e8;
+      --sidebar: #26345e;
+      --sidebar-light: #344577;
+      --background: #f4f6fc;
+      --text: #202b45;
+      --muted: #77819a;
+      --border: #e4e8f2;
+      --white: #ffffff;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, #26345e, #382d70);
+      color: white;
+    }
+
+    .brand {
+      color: white;
+    }
+
+    .nav-link {
+      color: #dce3ff;
+      border-radius: 9px;
+      transition: 0.2s;
+    }
+
+    .nav-link:hover {
+      background: rgba(255,255,255,0.12);
+      color: white;
+    }
+
+    .nav-link.active {
+      background: linear-gradient(90deg, #536dfe, #7655e8);
+      color: white;
+    }
+
+    .side-note {
+      color: #c2c9e7;
+    }
+
+    .main-content {
+      background: var(--background);
+    }
+
+    .topbar {
+      background: var(--background);
+    }
+
+    .stat-card,
+    .panel,
+    .table-panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    .stat-card strong {
+      color: var(--primary);
+    }
+
+    .primary-btn {
+      background: linear-gradient(90deg, #536dfe, #7655e8);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .primary-btn:hover {
+      background: linear-gradient(90deg, #4055d6, #6240d2);
+    }
+
+    .secondary-btn {
+      background: #edf0ff;
+      color: #536dfe;
+      border: 1px solid #dce2ff;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    input, select, textarea {
+      border-color: #dce2f0;
+      border-radius: 7px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    table thead {
+      background: #f0f2ff;
+    }
+
+    table th {
+      color: #46557f;
+    }
+
+    .connection i {
+      background: #536dfe;
+    }
+
+    /* STUDENT ID SEARCH */
+
+    .student-search {
+      padding: 15px;
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .student-search input {
+      width: 100%;
+      min-width: 0;
+      padding: 11px 9px;
+      border: 1px solid #cbd4f5;
+      background: white;
+      color: #26345e;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .student-search input:focus {
+      border-color: #7655e8;
+      box-shadow: 0 0 0 2px rgba(118,85,232,0.12);
+    }
+
+    .student-search button {
+      padding: 11px 12px;
+      background: linear-gradient(90deg, #536dfe, #7655e8);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .student-search button:hover {
+      opacity: 0.9;
+    }
+
+    #studentSearchMessage {
+      color: #dce3ff;
+      font-size: 12px;
+      padding: 0 15px 10px;
+    }
+
+    @media(max-width: 600px) {
+      .student-search {
+        flex-wrap: wrap;
+      }
+
+      .student-search input {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      Class<br>
+      Management<br>
+      System
+    </div>
+
+    <!-- STUDENT ID SEARCH -->
+
+    <div class="student-search">
+
+      <input
+        type="text"
+        id="studentIdSearch"
+        inputmode="numeric"
+        placeholder="Student ID"
+        autocomplete="off"
+      >
+
+      <button type="button" id="studentSearchBtn">
+        Search
+      </button>
+
+    </div>
+
+    <p id="studentSearchMessage"></p>
+
+    <nav id="navigation">
+
+      <button class="nav-link active" data-page="dashboard">
+        Dashboard
+      </button>
+
+      <button class="nav-link" data-page="students">
+        Students
+      </button>
+
+      <button class="nav-link" data-page="teachers">
+        Teachers
+      </button>
+
+      <button class="nav-link" data-page="subjects">
+        Subjects
+      </button>
+
+      <button class="nav-link" data-page="classes">
+        Classes
+      </button>
+
+    </nav>
+
+    <div class="side-note">
+      Learning made easier.
+    </div>
+
+  </aside>
+
+  <main class="main-content">
+
+    <div class="topbar">
+
+      <div>
+        <span class="eyebrow">ADMINISTRATION</span>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+
+      <span class="connection" id="connectionStatus">
+        <i></i> Checking server…
+      </span>
+
+    </div>
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboardPage" class="page active">
+
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <p>Total students</p>
+          <strong id="studentCount">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <p>Total teachers</p>
+          <strong id="teacherCount">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <p>Total subjects</p>
+          <strong id="subjectCount">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <p>Total classes</p>
+          <strong id="classCount">0</strong>
+        </article>
+
+      </div>
+
+      <article class="panel schedule-panel">
+
+        <div class="panel-heading">
+
+          <div>
+            <span class="eyebrow">WEEKLY OVERVIEW</span>
+            <h2>This week's classes</h2>
+          </div>
+
+        </div>
+
+        <div class="week-grid" id="weekGrid"></div>
+
+      </article>
+
+      <p class="hint">
+        Dashboard information is loaded from your local MySQL database through the Spring Boot API.
+      </p>
+
+    </section>
+
+    <!-- STUDENTS -->
+
+    <section id="studentsPage" class="page">
+
+      <div class="page-actions">
+
+        <p>Manage student records and contact details.</p>
+
+        <button class="primary-btn" data-add="students">
+          ＋ Add student
+        </button>
+
+      </div>
+
+      <div class="table-panel">
+
+        <div class="table-toolbar">
+          <h2>Student list</h2>
+
+          <input
+            class="search"
+            data-search="students"
+            placeholder="Search students…"
+          >
+        </div>
+
+        <div class="table-scroll">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Grade</th>
+                <th>Phone</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="studentsTable"></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TEACHERS -->
+
+    <section id="teachersPage" class="page">
+
+      <div class="page-actions">
+
+        <p>Manage teacher information.</p>
+
+        <button class="primary-btn" data-add="teachers">
+          ＋ Add teacher
+        </button>
+
+      </div>
+
+      <div class="table-panel">
+
+        <div class="table-toolbar">
+          <h2>Teacher list</h2>
+
+          <input
+            class="search"
+            data-search="teachers"
+            placeholder="Search teachers…"
+          >
+        </div>
+
+        <div class="table-scroll">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="teachersTable"></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SUBJECTS -->
+
+    <section id="subjectsPage" class="page">
+
+      <div class="page-actions">
+
+        <p>Create and maintain the subjects offered by the institute.</p>
+
+        <button class="primary-btn" data-add="subjects">
+          ＋ Add subject
+        </button>
+
+      </div>
+
+      <div class="table-panel">
+
+        <div class="table-toolbar">
+          <h2>Subject list</h2>
+
+          <input
+            class="search"
+            data-search="subjects"
+            placeholder="Search subjects…"
+          >
+        </div>
+
+        <div class="table-scroll">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Subject name</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="subjectsTable"></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CLASSES -->
+
+    <section id="classesPage" class="page">
+
+      <div class="page-actions">
+
+        <p>Set up class groups, teachers and weekly schedules.</p>
+
+        <button class="primary-btn" data-add="classes">
+          ＋ Add class
+        </button>
+
+      </div>
+
+      <div class="table-panel">
+
+        <div class="table-toolbar">
+          <h2>Class list</h2>
+
+          <input
+            class="search"
+            data-search="classes"
+            placeholder="Search classes…"
+          >
+        </div>
+
+        <div class="table-scroll">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Class</th>
+                <th>Subject ID</th>
+                <th>Teacher ID</th>
+                <th>Grade</th>
+                <th>Day</th>
+                <th>Time</th>
+                <th>Monthly Fee (Rs.)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="classesTable"></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer>
+      Class Management System
+      <span>•</span>
+      Local development version
+    </footer>
+
+  </main>
+
+  <!-- ADD / EDIT MODAL -->
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+
+    <section
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+
+      <button
+        class="close-btn"
+        id="closeModal"
+        aria-label="Close"
+      >
+        ×
+      </button>
+
+      <span class="eyebrow">RECORD DETAILS</span>
+
+      <h2 id="modalTitle">Add student</h2>
+
+      <form id="recordForm">
+
+        <div id="formFields"></div>
+
+        <div class="modal-actions">
+
+          <button
+            type="button"
+            class="secondary-btn"
+            id="cancelModal"
+          >
+            Cancel
+          </button>
+
+          <button type="submit" class="primary-btn">
+            Save
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="javaScript.js"></script>
+
+</body>
+</html>
