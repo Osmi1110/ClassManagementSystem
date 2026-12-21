@@ -58,11 +58,7 @@ The system allows administrators to manage students, teachers, subjects, classes
 
 ### Dashboard
 
-![Dashboard](dashboard.png)
-
-### Dashboard View
-
-![Dashboard View](dashboard1.png)
+![Class Management System Dashboard](dashboard.png)
 
 
 
